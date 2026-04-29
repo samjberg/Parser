@@ -70,6 +70,7 @@ class Parser:
 
 
     def parse(self):
+
         length = len(self.text)
         tok = self.next_token()
         # print(f'tok: {tok}')
@@ -122,6 +123,16 @@ class Parser:
                                 self.val_stack.append(val)
             else:
                 self.op_stack.append(tok)
+
+
+        while (len(self.val_stack) >= 2) and (len(self.op_stack) >= 1):
+            op = self.op_stack.pop()
+            y = self.val_stack.pop()
+            x = self.val_stack.pop()
+            val = evaluate(op, x, y)
+            self.val_stack.append(val)
+
+        return self.val_stack[0]
 
 
     def is_operator(self, s: str):
